@@ -624,69 +624,96 @@ Authorization :
 ## SOURCE
 [https://www.youtube.com/watch?v=0Ipubljd2ZU&list=PL-CtdCApEFH-MtoBwQ0F3xNG21yjt5Kvs&index=19](https://www.youtube.com/watch?v=0Ipubljd2ZU&list=PL-CtdCApEFH-MtoBwQ0F3xNG21yjt5Kvs&index=19)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ---
 
 ## SLIDE
 [https://docs.google.com/presentation/d/1lKnpXhljmYwKgdnb1K8GDrpCYuao_ZHHGn24gX_um2M/](https://docs.google.com/presentation/d/1lKnpXhljmYwKgdnb1K8GDrpCYuao_ZHHGn24gX_um2M/)
 
 
+# BACKPRESSURE
+## BACKPRESSURE
+- Backpressure adalah mekanisme untuk mengendalikan laju data/request ketika consumer tidak mampu memprosesnya secepat producer mengirimkannya.
+- misal aplikasi cuma bisa proses request 50/rps tetapi client mengirim 100/rps terus menerus
+- setengah reqquest dari client akan di proses di detik pertama dan sisanya di detik selanjutnya, seperti itu terus
+- study case aplikasi yang traffic nya tinggi, tiket konser
 
 
+## MULTI THREADED
+- solusi pertama jika aplikasi traffic nya tinggu coba naikan dulu jumlah thread nya
+- misal client 100/rps bikin thread 20 ++ jangan di pas in sama expectasi request
+- problem nya jika cpu nya 10 core thread 100, thread juga akan ngantri menggunakan cpu yang tersedia, jadi solusi multi thread untuk manggil database atau manggil api third party(payment gateway)
 
+## HORIZONTAL SCALING
+- solusi paling gampang tapi nambah biaya yaitu dengan menambah server
+- kenapa gak vertical, karena tidak sesuai ekspetasi performa nya dan kalo 1 server mati ya app nya gabisa jalan
+- kalau horizontal masih ada server yang nyala jika server lain mati
+- problemnya di budget
+
+## QUEUE
+- problem jika request langsung masuk ke beberapa thread yaitu jika ada lonjakan request sedikit saja, lonjakan yang baru tidak akan mendapatkan thread
+- jadi solusi nya implemen queue/antrian sebelum masuk ke thread
+- semua request -> masuk ke antrean -> masing masing thread nya mengambil request di antrean lalu di proses
+- "simpan dulu, nanti diproses."
+
+## REJECT
+- reject request jika melebihi kapasitas yang kita miliki dengan implement rate limiter
+- gak semua request boleh di reject, reject pada saat client get data terus menerus saja
+
+
+## MESSAGE BROKER
+- konsep ini lebih mirip queue tetapi dengan aplikasi yang terpisah
+- jadi jika ada proses secara asynchronous/tidak secara real time kita bisa implement message broker ini
+- ketika aplikasi kita mati, client masih bisa mengirim request nya ke aplikasi message broker dan jika aplikasi kita sudah hidup baru ambil data dan proses dari message broker
+- dan bisa di scale app kita menjadi banyak untuk consume message broker yang sama
+
+contoh di file :
+[arch\backpressure.excalidraw.png](arch\backpressure.excalidraw.png)
+
+
+---
+
+# CIRCUIT BREAKER
+## LATAR BELAKANG
+- gimana kalo app kita mengirim banyak request (100/rps) ke app third party (20/rps) tetapi app third party tidak sanggup?
+- aplikasi kita response time nya ikut lambat dan bisa down
+
+## CIRCUIT BREAKER
+- gimana caranya aplikasi kita bisa mengirim request terus ke app 3rd party tanpa membebani kedua belah response app
+- kita implemen batasan threshold response time di app kita, misal kita set batas di app kita 5 second
+- ketika response app third party melebihi batasan response time app kita / > 5 second, kita buka circuit breaker nya dan kita drop request dan kembalikan response ke user, untuk menghindari downtime di app kita 
+
+## CARA KERJA CIRCUIT BREAKER
+- kondisi awal circuit breaker ialah tertutup, tetapi jika ada masalah ia terbuka
+- implement threshold app kita yaitu 5 second dan durasi/time window threshold 10 second, jadi jika response terus terusan 5 second selama 10 second, circuit breaker akan terbuka
+- bagusnya implemen fallback ke 3rd party kedua jika request ke 3rd party pertama gagal
+- dan implemen time window saat circuit breaker terbuka misal 60 second, jadi reuqest tidak bisa di kirim selama 60 second
+- dan setelah 60 second circuit breaker di buka tidak langsung di tutup karna kita tidak tahu app 3rd party sudah normal belum
+- jadi implemen half open/setengah terbuka circuit breakernya setelah time window 60 second circuit breaker terbuka
+- half open circuit breaker untuk mencoba mengirim 10% request ke 3rd party app yang bersmasalah, nah dari 10% request dengan time window 10 second jika response time request di bawah 5 second terus menerus selama 10 second, maka 3rd part app sudah normal dan circuit breaker kembali di tutup, tetapi jika response timenya masih di atas 5 second selama 10 second status circuit breaker akan kembali ke buka
+
+
+## MEMBUAT CIRCUIT BREAKER
+- jangan implemen atau membuat code manual untuk implement circuit breaker(kecuali mau yg challenging)
+- gunakan library yang tersedia pada masing masing bahasa/framework, sudah ada banyak librarynya
+
+contoh di file :
+[arch\circuit-breaker.excalidraw.png](arch\circuit-breaker.excalidraw.png)
+
+
+# TIMEOUT
+## TIMEOUT
+- timeout adalah batas waktu untuk app kita menyerah pada saat menunggu response 
+- network tidak reliable, mungkin saja database sudah meresponse tetapi network yang gangguan dan app kita masih terus menuunggu response yang dibawa network
+- ketika bikin app dan terkoneksi ke app lain atau manapun kita harus set timeout
+- cara menentukan waktu time out:
+- kalo app kita ke db kita terserah waktu time out set berapa
+- tetapi jika app kita terkoneksi ke 3rd party app, kita harus bertanya ke pihak 3rd party app timeout nya berapa lama
+- intinya kalo terkoneksi ke 3rd party app timeout dari pihak 3rd party app dan app kita harus di atas waktu batasan timeout dari pihak ketiga 
+- 3rd party app(timeout 30s). app kita(timeout 35s)
+
+
+contoh di file :
+[arch\timeout.excalidraw.png](arch\timeout.excalidraw.png)
 
 
 
