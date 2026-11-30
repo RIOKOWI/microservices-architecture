@@ -654,6 +654,10 @@ Authorization :
 - jadi solusi nya implemen queue/antrian sebelum masuk ke thread
 - semua request -> masuk ke antrean -> masing masing thread nya mengambil request di antrean lalu di proses
 
+## REJECT
+- reject request jika melebihi kapasitas yang kita miliki dengan implement rate limiter
+- gak semua request boleh di reject, reject pada saat client get data terus menerus saja
+
 contoh di file :
 [arch\backpressure.excalidraw.png](arch\backpressure.excalidraw.png)
 
