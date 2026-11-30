@@ -649,6 +649,11 @@ Authorization :
 - kalau horizontal masih ada server yang nyala jika server lain mati
 - problemnya di budget
 
+## QUEUE
+- problem jika request langsung masuk ke beberapa thread yaitu jika ada lonjakan request sedikit saja, lonjakan yang baru tidak akan mendapatkan thread
+- jadi solusi nya implemen queue/antrian sebelum masuk ke thread
+- semua request -> masuk ke antrean -> masing masing thread nya mengambil request di antrean lalu di proses
+
 contoh di file :
 [arch\backpressure.excalidraw.png](arch\backpressure.excalidraw.png)
 
