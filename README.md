@@ -700,6 +700,22 @@ contoh di file :
 [arch\circuit-breaker.excalidraw.png](arch\circuit-breaker.excalidraw.png)
 
 
+# TIMEOUT
+## TIMEOUT
+- timeout adalah batas waktu untuk app kita menyerah pada saat menunggu response 
+- network tidak reliable, mungkin saja database sudah meresponse tetapi network yang gangguan dan app kita masih terus menuunggu response yang dibawa network
+- ketika bikin app dan terkoneksi ke app lain atau manapun kita harus set timeout
+- cara menentukan waktu time out:
+- kalo app kita ke db kita terserah waktu time out set berapa
+- tetapi jika app kita terkoneksi ke 3rd party app, kita harus bertanya ke pihak 3rd party app timeout nya berapa lama
+- intinya kalo terkoneksi ke 3rd party app timeout dari pihak 3rd party app dan app kita harus di atas waktu batasan timeout dari pihak ketiga 
+- 3rd party app(timeout 30s). app kita(timeout 35s)
+
+
+contoh di file :
+[arch\timeout.excalidraw.png](arch\timeout.excalidraw.png)
+
+
 
 
 
