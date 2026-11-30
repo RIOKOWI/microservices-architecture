@@ -639,6 +639,9 @@ Authorization :
 
 
 ## MULTI THREADED
+- solusi pertama jika aplikasi traffic nya tinggu coba naikan dulu jumlah thread nya
+- misal client 100/rps bikin thread 20 ++ jangan di pas in sama expectasi request
+- problem nya jika cpu nya 10 core thread 100, thread juga akan ngantri menggunakan cpu yang tersedia, jadi solusi multi thread untuk manggil database atau manggil api third party(payment gateway)
 
 
 
