@@ -679,9 +679,22 @@ contoh di file :
 
 ## CIRCUIT BREAKER
 - gimana caranya aplikasi kita bisa mengirim request terus ke app 3rd party tanpa membebani kedua belah response app
-- kita implemen batasan thresold response time di app kita, misal kita set batas di app kita 5 second
+- kita implemen batasan threshold response time di app kita, misal kita set batas di app kita 5 second
 - ketika response app third party melebihi batasan response time app kita / > 5 second, kita buka circuit breaker nya dan kita drop request dan kembalikan response ke user, untuk menghindari downtime di app kita 
 
+## CARA KERJA CIRCUIT BREAKER
+- kondisi awal circuit breaker ialah tertutup, tetapi jika ada masalah ia terbuka
+- implement threshold app kita yaitu 5 second dan durasi/time window threshold 10 second, jadi jika response terus terusan 5 second selama 10 second, circuit breaker akan terbuka
+- bagusnya implemen fallback ke 3rd party kedua jika request ke 3rd party pertama gagal
+- dan implemen time window saat circuit breaker terbuka misal 60 second, jadi reuqest tidak bisa di kirim selama 60 second
+- dan setelah 60 second circuit breaker di buka tidak langsung di tutup karna kita tidak tahu app 3rd party sudah normal belum
+- jadi implemen half open/setengah terbuka circuit breakernya setelah time window 60 second circuit breaker terbuka
+- half open circuit breaker untuk mencoba mengirim 10% request ke 3rd party app yang bersmasalah, nah dari 10% request dengan time window 10 second jika response time request di bawah 5 second terus menerus selama 10 second, maka 3rd part app sudah normal dan circuit breaker kembali di tutup, tetapi jika response timenya masih di atas 5 second selama 10 second status circuit breaker akan kembali ke buka
+
+
+## MEMBUAT CIRCUIT BREAKER
+- jangan implemen atau membuat code manual untuk implement circuit breaker(kecuali mau yg challenging)
+- gunakan library yang tersedia pada masing masing bahasa/framework, sudah ada banyak librarynya
 
 contoh di file :
 [arch\circuit-breaker.excalidraw.png](arch\circuit-breaker.excalidraw.png)
