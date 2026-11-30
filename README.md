@@ -630,6 +630,16 @@ Authorization :
 [https://docs.google.com/presentation/d/1lKnpXhljmYwKgdnb1K8GDrpCYuao_ZHHGn24gX_um2M/](https://docs.google.com/presentation/d/1lKnpXhljmYwKgdnb1K8GDrpCYuao_ZHHGn24gX_um2M/)
 
 
+# BACKPRESSURE
+## BACKPRESSURE
+- backpressure adalah di mana aplikasi yang meresponse request client menanggung kelebihan kapasitas request yang bisa dia proses dari client semampunya nya lalu dia proses lagi sisa request nya
+- misal aplikasi cuma bisa proses request 50/rps tetapi client mengirim 100/rps terus menerus
+- setengah reqquest dari client akan di proses di detik pertama dan sisanya di detik selanjutnya, seperti itu terus
+- study case aplikasi yang traffic nya tinggi, tiket konser
+
+
+## MULTI THREADED
+
 
 
 
