@@ -643,7 +643,14 @@ Authorization :
 - misal client 100/rps bikin thread 20 ++ jangan di pas in sama expectasi request
 - problem nya jika cpu nya 10 core thread 100, thread juga akan ngantri menggunakan cpu yang tersedia, jadi solusi multi thread untuk manggil database atau manggil api third party(payment gateway)
 
+## HORIZONTAL SCALING
+- solusi paling gampang tapi nambah biaya yaitu dengan menambah server
+- kenapa gak vertical, karena tidak sesuai ekspetasi performa nya dan kalo 1 server mati ya app nya gabisa jalan
+- kalau horizontal masih ada server yang nyala jika server lain mati
+- problemnya di budget
 
+contoh di file :
+[arch\backpressure.excalidraw.png](arch\backpressure.excalidraw.png)
 
 
 
