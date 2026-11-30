@@ -632,7 +632,7 @@ Authorization :
 
 # BACKPRESSURE
 ## BACKPRESSURE
-- backpressure adalah di mana aplikasi yang meresponse request client menanggung kelebihan kapasitas request yang bisa dia proses dari client semampunya nya lalu dia proses lagi sisa request nya
+- Backpressure adalah mekanisme untuk mengendalikan laju data/request ketika consumer tidak mampu memprosesnya secepat producer mengirimkannya.
 - misal aplikasi cuma bisa proses request 50/rps tetapi client mengirim 100/rps terus menerus
 - setengah reqquest dari client akan di proses di detik pertama dan sisanya di detik selanjutnya, seperti itu terus
 - study case aplikasi yang traffic nya tinggi, tiket konser
@@ -653,6 +653,7 @@ Authorization :
 - problem jika request langsung masuk ke beberapa thread yaitu jika ada lonjakan request sedikit saja, lonjakan yang baru tidak akan mendapatkan thread
 - jadi solusi nya implemen queue/antrian sebelum masuk ke thread
 - semua request -> masuk ke antrean -> masing masing thread nya mengambil request di antrean lalu di proses
+- "simpan dulu, nanti diproses."
 
 ## REJECT
 - reject request jika melebihi kapasitas yang kita miliki dengan implement rate limiter
@@ -669,6 +670,21 @@ contoh di file :
 [arch\backpressure.excalidraw.png](arch\backpressure.excalidraw.png)
 
 
+---
+
+# CIRCUIT BREAKER
+## LATAR BELAKANG
+- gimana kalo app kita mengirim banyak request (100/rps) ke app third party (20/rps) tetapi app third party tidak sanggup?
+- aplikasi kita response time nya ikut lambat dan bisa down
+
+## CIRCUIT BREAKER
+- gimana caranya aplikasi kita bisa mengirim request terus ke app 3rd party tanpa membebani kedua belah response app
+- kita implemen batasan thresold response time di app kita, misal kita set batas di app kita 5 second
+- ketika response app third party melebihi batasan response time app kita / > 5 second, kita buka circuit breaker nya dan kita drop request dan kembalikan response ke user, untuk menghindari downtime di app kita 
+
+
+contoh di file :
+[arch\circuit-breaker.excalidraw.png](arch\circuit-breaker.excalidraw.png)
 
 
 
