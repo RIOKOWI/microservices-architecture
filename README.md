@@ -658,6 +658,13 @@ Authorization :
 - reject request jika melebihi kapasitas yang kita miliki dengan implement rate limiter
 - gak semua request boleh di reject, reject pada saat client get data terus menerus saja
 
+
+## MESSAGE BROKER
+- konsep ini lebih mirip queue tetapi dengan aplikasi yang terpisah
+- jadi jika ada proses secara asynchronous/tidak secara real time kita bisa implement message broker ini
+- ketika aplikasi kita mati, client masih bisa mengirim request nya ke aplikasi message broker dan jika aplikasi kita sudah hidup baru ambil data dan proses dari message broker
+- dan bisa di scale app kita menjadi banyak untuk consume message broker yang sama
+
 contoh di file :
 [arch\backpressure.excalidraw.png](arch\backpressure.excalidraw.png)
 
