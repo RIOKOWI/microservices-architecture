@@ -629,6 +629,7 @@ Authorization :
 ## SLIDE
 [https://docs.google.com/presentation/d/1lKnpXhljmYwKgdnb1K8GDrpCYuao_ZHHGn24gX_um2M/](https://docs.google.com/presentation/d/1lKnpXhljmYwKgdnb1K8GDrpCYuao_ZHHGn24gX_um2M/)
 
+---
 
 # BACKPRESSURE
 ## BACKPRESSURE
@@ -669,6 +670,8 @@ Authorization :
 contoh di file :
 [arch\backpressure.excalidraw.png](arch\backpressure.excalidraw.png)
 
+## SOURCE
+[https://youtu.be/NlFAbaugfRc](https://youtu.be/NlFAbaugfRc)
 
 ---
 
@@ -699,6 +702,10 @@ contoh di file :
 contoh di file :
 [arch\circuit-breaker.excalidraw.png](arch\circuit-breaker.excalidraw.png)
 
+## SOURCE
+[https://youtu.be/qKA8f9kWxGw](https://youtu.be/qKA8f9kWxGw)
+
+---
 
 # TIMEOUT
 ## TIMEOUT
@@ -715,6 +722,10 @@ contoh di file :
 contoh di file :
 [arch\timeout.excalidraw.png](arch\timeout.excalidraw.png)
 
+## SOURCE
+[https://youtu.be/V5GYEYHQUnQ](https://youtu.be/V5GYEYHQUnQ)
+
+---
 
 
 
